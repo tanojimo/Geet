@@ -9,7 +9,7 @@ const Folders = ({
   handlePlayerInfo,
 }) => {
   const [folders, setFolders] = useState([]);
-  const [individualFolder, setIndividualFolder] = useState(0);
+  const [individualFolder, setIndividualFolder] = useState(-1);
   const [songsPerFolder, setSongsPerFolder] = useState([]);
   useEffect(() => {
     async function getFolderData() {
