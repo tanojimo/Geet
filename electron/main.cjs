@@ -159,6 +159,10 @@ const getAll = db.prepare("SELECT * FROM songs");
 const getAllFromFolder = db.prepare("SELECT * FROM songs WHERE folderId = ?");
 const getPath = db.prepare("SELECT path FROM songs WHERE id = ?");
 const getIsFav = db.prepare("SELECT isFav FROM songs WHERE id = ?");
+const getAllPlaylist = db.prepare("SELECT name FROM playlists");
+const getAllSongsFromPlaylist = db.prepare(
+  "SELECT songs.* FROM songs JOIN playlistToSong ON playlistToSong.songId = songs.id",
+);
 
 const getArtist = db.prepare(`
   SELECT artists.name
@@ -180,6 +184,7 @@ const getAllFolder = db.prepare(`
 `);
 
 const setIsFav = db.prepare("UPDATE songs SET isFav = ? WHERE id = ?");
+const addPlaylist = db.prepare("INSERT INTO playlists (name) VALUES (?)");
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -381,17 +386,12 @@ ipcMain.handle("set:playerInfo", (event, info) => {
 });
 
 ipcMain.handle("set:isFav", (event, id) => {
-  console.log(id);
   const song = getIsFav.get(id);
-  console.log(song);
-
   const answer = song.isFav == 1 ? 0 : 1;
-  console.log(answer);
   setIsFav.run(answer, id);
 });
 
 ipcMain.handle("get:songsFromFolder", (event, id) => {
-  console.log(id);
   const song = getAllFromFolder.all(id);
   song.forEach((val, i) => {
     val.artists = getArtist.all(val.id).map((artist) => artist.name);
@@ -401,8 +401,27 @@ ipcMain.handle("get:songsFromFolder", (event, id) => {
     }
     val.cover = coverUrl;
   });
-  console.log(song);
   return song;
+});
+
+ipcMain.handle("get:allSongsFromPlaylists", () => {
+  console.log("get:allSongsFromPlaylists ran");
+  const songs = getAllSongsFromPlaylist.all();
+  console.log(songs);
+  return songs;
+});
+
+ipcMain.handle("get:allPlaylists", () => {
+  console.log("get:allPlaylists ran");
+  const playlist = getAllPlaylist.all();
+  console.log(playlist);
+  return playlist;
+});
+
+ipcMain.handle("add:playlist", (event, name) => {
+  console.log("add:playlist ran");
+  addPlaylist.run(name);
+  return name;
 });
 
 app.whenReady().then(async () => {

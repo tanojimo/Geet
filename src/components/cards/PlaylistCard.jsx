@@ -1,5 +1,5 @@
 const PlaylistCard = ({
-  likedSongs,
+  songs,
   handlePlayerInfo,
   playing,
   setPlaying,
@@ -7,7 +7,7 @@ const PlaylistCard = ({
 }) => {
   return (
     <div>
-      {likedSongs.map((val, i) => (
+      {songs.map((val, i) => (
         <div
           className={`${i % 2 == 0 ? "bg-bg100" : "bg-bg"} h-12 grid grid-cols-6 gap-4 px-5 hover:bg-bg200 duration-75`}
         >
