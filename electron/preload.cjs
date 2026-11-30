@@ -25,4 +25,6 @@ contextBridge.exposeInMainWorld("electronAPI", {
   addSongToPlaylist: (songIdArray, playlistId) =>
     ipcRenderer.invoke("add:songToPlaylist", songIdArray, playlistId),
   deletePlaylist: (id) => ipcRenderer.invoke("delete:playlist", id),
+  deleteSongFromPlaylist: (songId, playlistId) =>
+    ipcRenderer.invoke("delete:songInPlaylist", songId, playlistId),
 });

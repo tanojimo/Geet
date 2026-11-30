@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const PlaylistCard = ({
   songs,
@@ -16,6 +16,29 @@ const PlaylistCard = ({
   const [tempSongs, setTempSongs] = useState([]);
   const [addSongContext, setAddSongContext] = useState(false);
   const [deletionContext, setDeletionContext] = useState(false);
+  const [contextMenu, setContextMenu] = useState({
+    visible: false,
+    x: 0,
+    y: 0,
+    musicId: -1,
+    playlistId: -1,
+  });
+
+  useEffect(() => {
+    const closeMenu = () => {
+      setContextMenu((prev) => ({
+        ...prev,
+        visible: false,
+        musicId: -1,
+        playlistId: -1,
+      }));
+    };
+
+    window.addEventListener("click", closeMenu);
+    return () => {
+      window.removeEventListener("click", closeMenu);
+    };
+  }, []);
   return (
     <div className="flex flex-col gap-4">
       <div className="flex w-full justify-between">
@@ -103,6 +126,16 @@ const PlaylistCard = ({
         {songs.map((val, i) => (
           <div
             className={`${i % 2 == 0 ? "bg-bg100" : "bg-bg"} h-12 grid grid-cols-6 gap-4 px-5 hover:bg-bg200 duration-75`}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              setContextMenu({
+                visible: true,
+                x: e.clientX,
+                y: e.clientY,
+                musicId: val.id,
+                playlistId: playlistId,
+              });
+            }}
           >
             <div className="col-span-3 flex flex-row gap-3 items-center h-full">
               <div className="w-5 h-full flex justify-center items-center">
@@ -314,6 +347,33 @@ const PlaylistCard = ({
           </div>
         </div>
       </div>
+      {contextMenu.visible && (
+        <div
+          className="fixed bg-bg200 w-30 h-12 rounded-xl text-sm cursor-pointer flex items-center select-none z-20 overflow-hidden"
+          style={{ left: contextMenu.x, top: contextMenu.y }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div
+            className="hover:bg-bg300 w-full h-[80%] active:bg-bl400 flex justify-center items-center duration-75"
+            onClick={async () => {
+              await window.electronAPI.deleteSongFromPlaylist(
+                contextMenu.playlistId,
+                contextMenu.musicId,
+              );
+              const song = await window.musicAPI.getAllSongsFromPlaylists();
+              setSongsPerPlaylists(song);
+              setContextMenu((prev) => ({
+                ...prev,
+                visible: false,
+                musicId: -1,
+                playlistId: -1,
+              }));
+            }}
+          >
+            <p className="mt-1">Delete Song</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

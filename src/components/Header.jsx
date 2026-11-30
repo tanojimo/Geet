@@ -2,7 +2,7 @@ const Header = ({ current, setCurrent }) => {
   const buttons = ["Home", "Playlists", "Folders"];
 
   return (
-    <div className="[app-region:drag] flex items-center justify-between pl-3 w-full h-10">
+    <div className="[app-region:drag] flex items-center justify-between pl-3 w-full h-12">
       <div className="flex items-center gap-3">
         <div className=" bg-accent rounded-lg w-10 h-10"></div>
         <h1 className="text-2xl mt-1.5">Geet</h1>

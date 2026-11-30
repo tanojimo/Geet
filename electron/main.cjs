@@ -179,6 +179,9 @@ const deletePlaylist = db.prepare("DELETE FROM playlists WHERE id = ?");
 const deletePlayListToSongConnection = db.prepare(
   "DELETE FROM playlistToSong WHERE playlistId = ?",
 );
+const delteSongFromPlaylist = db.prepare(
+  "DELETE FROM playlistToSong WHERE playlistId = ? AND songId = ?",
+);
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -414,7 +417,6 @@ ipcMain.handle("get:allSongsFromPlaylists", () => {
 ipcMain.handle("get:allPlaylists", () => {
   console.log("get:allPlaylists ran");
   const playlist = getAllPlaylist.all();
-  console.log(playlist);
   return playlist;
 });
 
@@ -431,6 +433,13 @@ ipcMain.handle("add:songToPlaylist", (event, songIdArray, playlistId) => {
   songIdArray.forEach((val) => {
     addSongToPlaylist.run(playlistId, val);
   });
+});
+
+ipcMain.handle("delete:songInPlaylist", (event, playlistId, songId) => {
+  console.log("delete:songInPlaylist ran");
+  console.log("SOng ID: ", songId);
+  console.log("playlistId: ", playlistId);
+  delteSongFromPlaylist.run(playlistId, songId);
 });
 
 ipcMain.handle("delete:playlist", (event, id) => {
