@@ -59,7 +59,7 @@ const Playlists = ({
           <div className="w-max h-max flex">
             <div
               className="w-32 h-48 hover:bg-hover duration-150 rounded-sm flex flex-col gap-2.5 items-center"
-              onClick={() => setIndividualPlaylist(0)}
+              onClick={() => setIndividualPlaylist(-5)}
             >
               <div className="w-25.5 h-25.5 bg-accent rounded-2xl mt-3 flex justify-center items-center">
                 <svg
@@ -113,7 +113,8 @@ const Playlists = ({
           handlePlayerInfo={handlePlayerInfo}
           index={individualPlaylist}
           setIndividualPlaylist={setIndividualPlaylist}
-          playlists={playlists}
+          name={"Liked"}
+          songData={songData}
         />
       ) : (
         <PlaylistCard
@@ -124,9 +125,9 @@ const Playlists = ({
           setPlaying={setPlaying}
           playerInfo={playerInfo}
           handlePlayerInfo={handlePlayerInfo}
-          index={individualPlaylist}
           setIndividualPlaylist={setIndividualPlaylist}
-          playlists={playlists}
+          name={playlists[individualPlaylist]?.name}
+          songData={songData}
         />
       )}
       <div
