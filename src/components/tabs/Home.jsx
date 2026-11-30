@@ -1,7 +1,6 @@
 // import { parse } from "node:path";
 import HomeMusicCard from "../cards/HomeMusicCard";
 import HomePlaylistCard from "../cards/HomePlaylistCard";
-import { useEffect } from "react";
 
 const Home = ({
   songData,
@@ -9,15 +8,15 @@ const Home = ({
   handlePlayerInfo,
   playing,
   setPlaying,
+  playlists,
 }) => {
-  useEffect(() => {
-    console.log("Moved Song Data to Home: ", songData);
-  }, [songData]);
   return (
     <div className="p-7 flex flex-col gap-4">
       <h1 className="text-2xl font-bold">Saved Playlists</h1>
-      <div className="mb-8">
-        <HomePlaylistCard />
+      <div className="mb-8 flex gap-3 overflow-x-auto pb-3">
+        {playlists.map((val, i) => (
+          <HomePlaylistCard name={playlists[i].name} />
+        ))}
       </div>
       <div className="flex justify-between">
         <h1 className="text-2xl font-bold">All Songs</h1>

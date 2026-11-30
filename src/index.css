@@ -107,5 +107,9 @@ input:focus {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-accent rounded-2xl bg-clip-content;
+  @apply bg-textgrey rounded-2xl bg-clip-content duration-75;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent duration-75;
 }

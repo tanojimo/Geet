@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import PlaylistCard from "../cards/PlaylistCard";
 
 const Playlists = ({
@@ -7,25 +7,14 @@ const Playlists = ({
   playing,
   setPlaying,
   handlePlayerInfo,
+  playlists,
+  setPlaylists,
+  songsPerPlaylists,
+  setSongsPerPlaylists,
 }) => {
   const [individualPlaylist, setIndividualPlaylist] = useState(-1);
-  const [playlists, setPlaylists] = useState([]);
   const [playlistName, setPlaylistName] = useState("");
-  const [songsPerPlaylists, setSongsPerPlaylists] = useState([]);
   const [addPlaylistContext, setAddPlaylistContext] = useState(false);
-
-  useEffect(() => {
-    const ref = async () => {
-      const playlist = await window.musicAPI.getAllPlaylists();
-      const songs = await window.musicAPI.getAllSongsFromPlaylists();
-      setPlaylists(playlist);
-      setSongsPerPlaylists(songs);
-    };
-
-    ref();
-    return () => {};
-  }, []);
-
   return (
     <div className="relative p-7 flex flex-col gap-4 w-full h-full">
       {individualPlaylist == -1 ? (
@@ -56,7 +45,7 @@ const Playlists = ({
               </p>
             </div>
           </div>
-          <div className="w-max h-max flex">
+          <div className="w-full h-max flex flex-wrap gap-2">
             <div
               className="w-32 h-48 hover:bg-hover duration-150 rounded-sm flex flex-col gap-2.5 items-center"
               onClick={() => setIndividualPlaylist(-5)}
