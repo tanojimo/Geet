@@ -97,3 +97,15 @@ input:focus {
 .playbackSlider:active::-moz-range-thumb {
   @apply w-1.5 h-6;
 }
+
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-accent rounded-2xl bg-clip-content;
+}
