@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PlaylistCard from "../cards/PlaylistCard";
 
 const Playlists = ({
@@ -15,6 +15,18 @@ const Playlists = ({
   const [individualPlaylist, setIndividualPlaylist] = useState(-1);
   const [playlistName, setPlaylistName] = useState("");
   const [addPlaylistContext, setAddPlaylistContext] = useState(false);
+
+  useEffect(() => {
+    const ref = async () => {
+      if (individualPlaylist == -1) {
+        const playlists = await window.musicAPI.getAllPlaylists();
+        console.log(playlists);
+        setPlaylists(playlists);
+      }
+    };
+    ref();
+  }, [individualPlaylist, setPlaylists]);
+
   return (
     <div className="relative p-7 flex flex-col gap-4 w-full h-full">
       {individualPlaylist == -1 ? (
@@ -95,7 +107,6 @@ const Playlists = ({
           setPlaying={setPlaying}
           playerInfo={playerInfo}
           handlePlayerInfo={handlePlayerInfo}
-          index={individualPlaylist}
           setIndividualPlaylist={setIndividualPlaylist}
           name={"Liked"}
           liked={true}
@@ -115,7 +126,7 @@ const Playlists = ({
           name={playlists[individualPlaylist]?.name}
           songData={songData}
           liked={false}
-          playlistId={individualPlaylist + 1}
+          playlistId={playlists[individualPlaylist].id}
         />
       )}
       <div

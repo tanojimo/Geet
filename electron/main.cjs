@@ -121,11 +121,6 @@ const linkArtistToSong = db.prepare(`
   VALUES (?, ?)
   `);
 
-const linkPlaylistToSong = db.prepare(`
-  INSERT OR IGNORE INTO playlistToSong (playlistId, songId)
-  VALUES (?, ?)
-  `);
-
 const find = (table, val) => {
   const findPrep = {
     song: db.prepare("SELECT id FROM songs WHERE path = ?"),
@@ -153,13 +148,11 @@ const find = (table, val) => {
     return null;
   }
 };
-
-const getEach = db.prepare("SELECT * FROM songs WHERE ?");
 const getAll = db.prepare("SELECT * FROM songs");
 const getAllFromFolder = db.prepare("SELECT * FROM songs WHERE folderId = ?");
 const getPath = db.prepare("SELECT path FROM songs WHERE id = ?");
 const getIsFav = db.prepare("SELECT isFav FROM songs WHERE id = ?");
-const getAllPlaylist = db.prepare("SELECT name FROM playlists");
+const getAllPlaylist = db.prepare("SELECT * FROM playlists");
 const getAllPlaylistId = db.prepare("SELECT id FROM playlists");
 const getAllSongsFromPlaylist = db.prepare(
   "SELECT playlistId, songId FROM playlistToSong ORDER BY playlistId",
@@ -171,14 +164,6 @@ const getArtist = db.prepare(`
   JOIN artistToSong ats ON ats.artistId = artists.id
   WHERE ats.songId = ?  
 `);
-
-const getFolder = db.prepare(`
-  SELECT folders.path
-  FROM folders
-  JOIN songs ON songs.id = folders.id
-  WHERE songs.id = ?  
-`);
-
 const getAllFolder = db.prepare(`
   SELECT id, name, path
   FROM folders  
@@ -188,6 +173,11 @@ const setIsFav = db.prepare("UPDATE songs SET isFav = ? WHERE id = ?");
 const addPlaylist = db.prepare("INSERT INTO playlists (name) VALUES (?)");
 const addSongToPlaylist = db.prepare(
   "INSERT OR IGNORE INTO playlistToSong (playlistId, songId) VALUES (?, ?)",
+);
+
+const deletePlaylist = db.prepare("DELETE FROM playlists WHERE id = ?");
+const deletePlayListToSongConnection = db.prepare(
+  "DELETE FROM playlistToSong WHERE playlistId = ?",
 );
 
 function createWindow() {
@@ -441,6 +431,12 @@ ipcMain.handle("add:songToPlaylist", (event, songIdArray, playlistId) => {
   songIdArray.forEach((val) => {
     addSongToPlaylist.run(playlistId, val);
   });
+});
+
+ipcMain.handle("delete:playlist", (event, id) => {
+  console.log("delete:playlist ran");
+  deletePlaylist.run(id);
+  deletePlayListToSongConnection.run(id);
 });
 
 app.whenReady().then(async () => {
