@@ -22,4 +22,6 @@ contextBridge.exposeInMainWorld("electronAPI", {
   getPlayerInfo: () => ipcRenderer.invoke("get:playerInfo"),
   setPlayerInfo: (info) => ipcRenderer.invoke("set:playerInfo", info),
   addPlaylist: (name) => ipcRenderer.invoke("add:playlist", name),
+  addSongToPlaylist: (songIdArray, playlistId) =>
+    ipcRenderer.invoke("add:songToPlaylist", songIdArray, playlistId),
 });

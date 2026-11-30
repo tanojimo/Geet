@@ -92,12 +92,7 @@ const Playlists = ({
                 <div className="w-23">
                   <p className="text-[22px]">{val.name}</p>
                   <p className="text-[14px] font-light">
-                    {
-                      songData.filter((song) =>
-                        songsPerPlaylists[i]?.includes(song),
-                      ).length
-                    }{" "}
-                    songs
+                    {songsPerPlaylists[i].length} songs
                   </p>
                 </div>
               </div>
@@ -114,20 +109,24 @@ const Playlists = ({
           index={individualPlaylist}
           setIndividualPlaylist={setIndividualPlaylist}
           name={"Liked"}
+          liked={true}
           songData={songData}
         />
       ) : (
         <PlaylistCard
           songs={songData.filter((song) =>
-            songsPerPlaylists[individualPlaylist]?.includes(song),
+            songsPerPlaylists[individualPlaylist]?.includes(song.id),
           )}
           playing={playing}
           setPlaying={setPlaying}
           playerInfo={playerInfo}
+          setSongsPerPlaylists={setSongsPerPlaylists}
           handlePlayerInfo={handlePlayerInfo}
           setIndividualPlaylist={setIndividualPlaylist}
           name={playlists[individualPlaylist]?.name}
           songData={songData}
+          liked={false}
+          playlistId={individualPlaylist + 1}
         />
       )}
       <div

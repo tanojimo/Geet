@@ -160,8 +160,9 @@ const getAllFromFolder = db.prepare("SELECT * FROM songs WHERE folderId = ?");
 const getPath = db.prepare("SELECT path FROM songs WHERE id = ?");
 const getIsFav = db.prepare("SELECT isFav FROM songs WHERE id = ?");
 const getAllPlaylist = db.prepare("SELECT name FROM playlists");
+const getAllPlaylistId = db.prepare("SELECT id FROM playlists");
 const getAllSongsFromPlaylist = db.prepare(
-  "SELECT songs.* FROM songs JOIN playlistToSong ON playlistToSong.songId = songs.id",
+  "SELECT playlistId, songId FROM playlistToSong ORDER BY playlistId",
 );
 
 const getArtist = db.prepare(`
@@ -185,6 +186,9 @@ const getAllFolder = db.prepare(`
 
 const setIsFav = db.prepare("UPDATE songs SET isFav = ? WHERE id = ?");
 const addPlaylist = db.prepare("INSERT INTO playlists (name) VALUES (?)");
+const addSongToPlaylist = db.prepare(
+  "INSERT OR IGNORE INTO playlistToSong (playlistId, songId) VALUES (?, ?)",
+);
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -406,9 +410,15 @@ ipcMain.handle("get:songsFromFolder", (event, id) => {
 
 ipcMain.handle("get:allSongsFromPlaylists", () => {
   console.log("get:allSongsFromPlaylists ran");
+  const playlists = getAllPlaylistId.all();
   const songs = getAllSongsFromPlaylist.all();
+  console.log(playlists);
   console.log(songs);
-  return songs;
+  return playlists.map((playlist) =>
+    songs
+      .filter((song) => song.playlistId == playlist.id)
+      .map((song) => song.songId),
+  );
 });
 
 ipcMain.handle("get:allPlaylists", () => {
@@ -422,6 +432,15 @@ ipcMain.handle("add:playlist", (event, name) => {
   console.log("add:playlist ran");
   addPlaylist.run(name);
   return name;
+});
+
+ipcMain.handle("add:songToPlaylist", (event, songIdArray, playlistId) => {
+  console.log("add:songToPlaylist ran");
+  console.log(songIdArray);
+  console.log(playlistId);
+  songIdArray.forEach((val) => {
+    addSongToPlaylist.run(playlistId, val);
+  });
 });
 
 app.whenReady().then(async () => {
