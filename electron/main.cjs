@@ -85,35 +85,61 @@ const schema = `
       `;
 db.exec(schema);
 
+const insertPrep = {
+  song: db.prepare(
+    `INSERT INTO songs (title, path, albumId, folderId, codec, duration, bitRate, sampleRate, cover, coverMime, releaseYear)
+    VALUES (@title, @path, @albumId, @folderId, @codec, @duration, @bitRate, @sampleRate, @cover, @coverMime, @releaseYear)`,
+  ),
+  album: db.prepare("INSERT INTO albums (name) VALUES (?)"),
+  artist: db.prepare("INSERT INTO artists (name) VALUES (?)"),
+  playlist: db.prepare("INSERT INTO playlists (name) VALUES (?)"),
+  folder: db.prepare("INSERT INTO folders (name, path) VALUES (?, ?)"),
+};
 const insert = (table, val, val1) => {
-  const insertPrep = {
-    song: db.prepare(
-      `INSERT INTO songs (title, path, albumId, folderId, codec, duration, bitRate, sampleRate, cover, coverMime, releaseYear)
-      VALUES (@title, @path, @albumId, @folderId, @codec, @duration, @bitRate, @sampleRate, @cover, @coverMime, @releaseYear)`,
-    ),
-    album: db.prepare("INSERT INTO albums (name) VALUES (?)"),
-    artist: db.prepare("INSERT INTO artists (name) VALUES (?)"),
-    playlist: db.prepare("INSERT INTO playlists (name) VALUES (?)"),
-    folder: db.prepare("INSERT INTO folders (name, path) VALUES (?, ?)"),
-  };
-  if (table === "album") {
-    const r = insertPrep.album.run(val);
-    return r;
-  } else if (table === "artist") {
-    const r = insertPrep.artist.run(val);
-    return r;
-  } else if (table === "playlist") {
-    const r = insertPrep.playlist.run(val);
-    return r;
-  } else if (table === "folder") {
-    const r = insertPrep.folder.run(val, val1);
-    return r;
-  } else if (table === "song") {
-    const r = insertPrep.song.run(val);
-    return r;
-  } else {
-    return null;
+  const prep = insertPrep[table];
+  if (!prep) {
+    throw new Error(`Unknown Table Insert: ${table}`);
   }
+
+  if (table == "folder") {
+    return prep.run(val, val1);
+  }
+
+  return prep.run(val);
+};
+
+const findPrep = {
+  song: db.prepare("SELECT id FROM songs WHERE path = ?"),
+  album: db.prepare("SELECT id FROM albums WHERE name = ?"),
+  artist: db.prepare("SELECT id FROM artists WHERE name = ?"),
+  playlist: db.prepare("SELECT id FROM playlists WHERE name = ?"),
+  folder: db.prepare("SELECT id FROM folders WHERE path = ?"),
+};
+const find = (table, val) => {
+  const prep = findPrep[table];
+
+  if (!prep) {
+    throw new Error(`Unknown Table Insert: ${table}`);
+  }
+
+  return prep.get(val);
+};
+
+const getAllPrep = {
+  song: db.prepare("SELECT * FROM songs"),
+  album: db.prepare("SELECT * FROM albums"),
+  artist: db.prepare("SELECT * FROM artists"),
+  playlist: db.prepare("SELECT * FROM playlists"),
+  folder: db.prepare("SELECT * FROM folders"),
+};
+const getAll = (table) => {
+  const prep = getAllPrep[table];
+
+  if (!prep) {
+    throw new Error(`Unknown Table Insert: ${table}`);
+  }
+
+  return prep.all();
 };
 
 const linkArtistToSong = db.prepare(`
@@ -121,38 +147,9 @@ const linkArtistToSong = db.prepare(`
   VALUES (?, ?)
   `);
 
-const find = (table, val) => {
-  const findPrep = {
-    song: db.prepare("SELECT id FROM songs WHERE path = ?"),
-    album: db.prepare("SELECT id FROM albums WHERE name = ?"),
-    artist: db.prepare("SELECT id FROM artists WHERE name = ?"),
-    playlist: db.prepare("SELECT id FROM playlists WHERE name = ?"),
-    folder: db.prepare("SELECT id FROM folders WHERE path = ?"),
-  };
-  if (table === "album") {
-    const r = findPrep.album.get(val);
-    return r;
-  } else if (table === "artist") {
-    const r = findPrep.artist.get(val);
-    return r;
-  } else if (table === "playlist") {
-    const r = findPrep.playlist.get(val);
-    return r;
-  } else if (table === "folder") {
-    const r = findPrep.folder.get(val);
-    return r;
-  } else if (table === "song") {
-    const r = findPrep.song.get(val);
-    return r;
-  } else {
-    return null;
-  }
-};
-const getAll = db.prepare("SELECT * FROM songs");
 const getAllFromFolder = db.prepare("SELECT * FROM songs WHERE folderId = ?");
 const getPath = db.prepare("SELECT path FROM songs WHERE id = ?");
 const getIsFav = db.prepare("SELECT isFav FROM songs WHERE id = ?");
-const getAllPlaylist = db.prepare("SELECT * FROM playlists");
 const getAllPlaylistId = db.prepare("SELECT id FROM playlists");
 const getAllSongsFromPlaylist = db.prepare(
   "SELECT playlistId, songId FROM playlistToSong ORDER BY playlistId",
@@ -170,48 +167,14 @@ const getAllFolder = db.prepare(`
 `);
 
 const setIsFav = db.prepare("UPDATE songs SET isFav = ? WHERE id = ?");
-const addPlaylist = db.prepare("INSERT INTO playlists (name) VALUES (?)");
 const addSongToPlaylist = db.prepare(
   "INSERT OR IGNORE INTO playlistToSong (playlistId, songId) VALUES (?, ?)",
 );
 
 const deletePlaylist = db.prepare("DELETE FROM playlists WHERE id = ?");
-const deletePlayListToSongConnection = db.prepare(
-  "DELETE FROM playlistToSong WHERE playlistId = ?",
-);
 const delteSongFromPlaylist = db.prepare(
   "DELETE FROM playlistToSong WHERE playlistId = ? AND songId = ?",
 );
-
-function createWindow() {
-  const win = new BrowserWindow({
-    width: 1200,
-    height: 800,
-    title: "Geet",
-    titleBarStyle: "hidden",
-    resizable: true,
-    ...(process.platform !== "darwin" ? { titleBarOverlay: true } : {}),
-    webPreferences: {
-      preload: path.join(__dirname, "preload.cjs"),
-      enableRemoteModule: true,
-      contextIsolation: true,
-      nodeIntegration: false,
-    },
-  });
-
-  win.loadURL("http://localhost:5173");
-
-  win.setMenuBarVisibility(false);
-
-  if (isDev) {
-    win.webContents.once("dom-ready", () => {
-      win.webContents.openDevTools();
-      setTimeout(() => {
-        win.webContents.reload();
-      }, 500);
-    });
-  }
-}
 
 // Windows Controls
 
@@ -262,7 +225,7 @@ ipcMain.handle("folder:prompt", async (event) => {
 
   const folderPaths = r.filePaths;
   for (const folderPath of folderPaths) {
-    const s = await fs.readdir(folderPath, {
+    const s = await fs.promises.readdir(folderPath, {
       withFileTypes: true,
     });
     const songs = s
@@ -285,7 +248,10 @@ ipcMain.handle("folder:prompt", async (event) => {
       }
       try {
         const metaData = await parseFile(song.path);
-        let songId, folderId, albumId, artistId;
+        let songId = null;
+        let folderId = null;
+        let albumId = null;
+        let artistId = null;
 
         const albumName = metaData.common?.album?.trim() || null;
         const artistString =
@@ -341,7 +307,8 @@ ipcMain.handle("folder:prompt", async (event) => {
         imported++;
       } catch (e) {
         failed++;
-        return e;
+        console.error(`Failed to import ${song.path}:`, e);
+        continue;
       }
     }
   }
@@ -349,7 +316,7 @@ ipcMain.handle("folder:prompt", async (event) => {
 });
 
 ipcMain.handle("song:data", () => {
-  let data = getAll.all();
+  let data = getAll("song");
   data.forEach((song, i) => {
     song.artists = getArtist.all(song.id).map((artist) => artist.name);
     let coverUrl = null;
@@ -362,7 +329,7 @@ ipcMain.handle("song:data", () => {
 });
 
 ipcMain.handle("song:allFolder", () => {
-  let folders = getAllFolder.all();
+  let folders = getAll("folder");
   return folders;
 });
 
@@ -416,13 +383,13 @@ ipcMain.handle("get:allSongsFromPlaylists", () => {
 
 ipcMain.handle("get:allPlaylists", () => {
   console.log("get:allPlaylists ran");
-  const playlist = getAllPlaylist.all();
+  const playlist = getAll("playlist");
   return playlist;
 });
 
 ipcMain.handle("add:playlist", (event, name) => {
   console.log("add:playlist ran");
-  addPlaylist.run(name);
+  insert("playlist", name);
   return name;
 });
 
@@ -445,8 +412,37 @@ ipcMain.handle("delete:songInPlaylist", (event, playlistId, songId) => {
 ipcMain.handle("delete:playlist", (event, id) => {
   console.log("delete:playlist ran");
   deletePlaylist.run(id);
-  deletePlayListToSongConnection.run(id);
 });
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 1200,
+    height: 800,
+    title: "Geet",
+    titleBarStyle: "hidden",
+    resizable: true,
+    ...(process.platform !== "darwin" ? { titleBarOverlay: true } : {}),
+    webPreferences: {
+      preload: path.join(__dirname, "preload.cjs"),
+      enableRemoteModule: true,
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  });
+
+  win.loadURL("http://localhost:5173");
+
+  win.setMenuBarVisibility(false);
+
+  if (isDev) {
+    win.webContents.once("dom-ready", () => {
+      win.webContents.openDevTools();
+      setTimeout(() => {
+        win.webContents.reload();
+      }, 500);
+    });
+  }
+}
 
 app.whenReady().then(async () => {
   protocol.handle("app", async (request) => {

@@ -22,10 +22,8 @@ const Main = ({
 
   useEffect(() => {
     const ref = async () => {
-      const songs = await window.musicAPI.getAllSongsFromPlaylists();
-      const playlist = await window.musicAPI.getAllPlaylists();
-      setPlaylists(playlist);
-      setSongsPerPlaylists(songs);
+      setPlaylists(await window.musicAPI.getAllSongsFromPlaylists());
+      setSongsPerPlaylists(await window.musicAPI.getAllPlaylists());
     };
     ref();
   }, []);

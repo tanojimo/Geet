@@ -14,9 +14,6 @@ contextBridge.exposeInMainWorld("musicAPI", {
   getAllPlaylists: () => ipcRenderer.invoke("get:allPlaylists"),
   getAllSongsFromPlaylists: () =>
     ipcRenderer.invoke("get:allSongsFromPlaylists"),
-});
-
-contextBridge.exposeInMainWorld("electronAPI", {
   folderPrompt: () => ipcRenderer.invoke("folder:prompt"),
   getSongFromFolder: (id) => ipcRenderer.invoke("get:songsFromFolder", id),
   getPlayerInfo: () => ipcRenderer.invoke("get:playerInfo"),

@@ -20,7 +20,6 @@ const Playlists = ({
     const ref = async () => {
       if (individualPlaylist == -1) {
         const playlists = await window.musicAPI.getAllPlaylists();
-        console.log(playlists);
         setPlaylists(playlists);
       }
     };
@@ -151,7 +150,7 @@ const Playlists = ({
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
-                window.electronAPI.addPlaylist(playlistName);
+                window.musicAPI.addPlaylist(playlistName);
                 const playlist = await window.musicAPI.getAllPlaylists();
                 const songs = await window.musicAPI.getAllSongsFromPlaylists();
                 setPlaylists(playlist);

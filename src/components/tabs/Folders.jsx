@@ -15,20 +15,17 @@ const Folders = ({
     async function getFolderData() {
       const folder = await window.musicAPI.folderData();
       setFolders(folder);
-      console.log("Found Folders:", folder);
     }
     getFolderData();
   }, []);
   const handleSongs = async () => {
     try {
-      const result = await window.electronAPI.folderPrompt();
+      const result = await window.musicAPI.folderPrompt();
       console.log("Wrote DB: ", result);
       const data = await window.musicAPI.songData();
       setSongData(data);
-      console.log(data);
       const folder = await window.musicAPI.folderData();
       setFolders(folder);
-      console.log(folder);
     } catch (error) {
       console.error("Failed: ", error);
     }
@@ -72,9 +69,8 @@ const Folders = ({
               onClick={async () => {
                 setIndividualFolder(i);
                 setSongsPerFolder([]);
-                const song = await window.electronAPI.getSongFromFolder(i + 1);
+                const song = await window.musicAPI.getSongFromFolder(i + 1);
                 setSongsPerFolder(song);
-                console.log("Songs: ", song);
               }}
             >
               <div className="aspect-square h-full flex items-center justify-center">

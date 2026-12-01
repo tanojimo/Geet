@@ -22,7 +22,6 @@ const Controls = ({
       if (!songData[i]) {
         return;
       }
-      console.log(songData[i]);
       const duration = Math.floor(songData[i]?.duration);
       setTotalDuration([Math.floor(duration / 60), duration % 60]);
     };
@@ -83,8 +82,6 @@ const Controls = ({
             <div
               className="group"
               onClick={async () => {
-                console.log(index);
-                console.log(songData[index].isFav);
                 await window.musicAPI.setIsFav(index + 1);
                 const data = await window.musicAPI.songData();
                 setSongData(data);

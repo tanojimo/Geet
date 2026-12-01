@@ -27,12 +27,7 @@ const FolderCard = ({
             stroke-linejoin="round"
           />
         </svg>
-        <p
-          className="text-2xl/none font-bold pt-2"
-          onClick={() => console.log(songsPerFolder)}
-        >
-          {folders[index]?.name}
-        </p>
+        <p className="text-2xl/none font-bold pt-2">{folders[index]?.name}</p>
       </div>
       <div className="w-full">
         {songsPerFolder.map((val, i) => (

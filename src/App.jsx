@@ -22,8 +22,8 @@ const App = () => {
   const handlePlayerInfo = (infoName, info) => {
     setPlayerInfo((prev) => {
       const update = { ...prev, [infoName]: info };
-      window.electronAPI.setPlayerInfo(update);
-      // window.electronAPI.setPlayerInfo({
+      window.musicAPI.setPlayerInfo(update);
+      // window.musicAPI.setPlayerInfo({
       //   musicId: null,
       //   shuffle: false,
       //   repeat: 0,
@@ -38,7 +38,7 @@ const App = () => {
 
   useEffect(() => {
     const ref = async () => {
-      const info = await window.electronAPI.getPlayerInfo();
+      const info = await window.musicAPI.getPlayerInfo();
       const data = await window.musicAPI.songData();
       setPlayerInfo(info);
       setSongData(data);

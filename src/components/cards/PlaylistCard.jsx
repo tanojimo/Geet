@@ -301,10 +301,7 @@ const PlaylistCard = ({
           <div className="absolute bottom-0 w-full h-12 rounded-sm bg-bg200 flex items-center justify-center">
             <button
               onClick={async () => {
-                await window.electronAPI.addSongToPlaylist(
-                  tempSongs,
-                  playlistId,
-                );
+                await window.musicAPI.addSongToPlaylist(tempSongs, playlistId);
                 const songs = await window.musicAPI.getAllSongsFromPlaylists();
                 setSongsPerPlaylists(songs);
                 setTempSongs([]);
@@ -334,10 +331,8 @@ const PlaylistCard = ({
               </button>
               <button
                 onClick={async () => {
-                  console.log(playlistId);
-                  await window.electronAPI.deletePlaylist(playlistId);
+                  await window.musicAPI.deletePlaylist(playlistId);
                   setIndividualPlaylist(-1);
-                  console.log("done");
                 }}
                 className="bg-red-500 text-accent-dark px-6 pt-0.5 rounded-xl flex gap-2 items-center border-2 border-red-800 hover:border-red-500 duration-75 cursor-pointer"
               >
@@ -356,7 +351,7 @@ const PlaylistCard = ({
           <div
             className="hover:bg-bg300 w-full h-[80%] active:bg-bl400 flex justify-center items-center duration-75"
             onClick={async () => {
-              await window.electronAPI.deleteSongFromPlaylist(
+              await window.musicAPI.deleteSongFromPlaylist(
                 contextMenu.playlistId,
                 contextMenu.musicId,
               );
