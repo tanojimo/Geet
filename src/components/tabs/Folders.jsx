@@ -62,14 +62,14 @@ const Folders = ({
               </div>
             </div>
           </div>
-          {folders.map((val, i) => (
+          {folders.map((val) => (
             <div
               className="bg-bg100 h-12 rounded-lg flex items-center gap-2 pl-2 hover:bg-bg200 duration-75 cursor-pointer"
               key={val.id}
               onClick={async () => {
-                setIndividualFolder(i);
+                setIndividualFolder(val.id);
                 setSongsPerFolder([]);
-                const song = await window.musicAPI.getSongFromFolder(i + 1);
+                const song = await window.musicAPI.getSongFromFolder(val.id);
                 setSongsPerFolder(song);
               }}
             >
@@ -84,6 +84,9 @@ const Folders = ({
         <FolderCard
           folders={folders}
           index={individualFolder}
+          name={
+            folders.filter((folder) => folder.id == individualFolder)[0].name
+          }
           songsPerFolder={songsPerFolder}
           setIndividualFolder={setIndividualFolder}
           playerInfo={playerInfo}

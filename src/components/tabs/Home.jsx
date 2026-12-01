@@ -47,6 +47,7 @@ const Home = ({
             handlePlayerInfo={handlePlayerInfo}
             playing={playing}
             setPlaying={setPlaying}
+            index={i}
           />
         ))}
       </div>

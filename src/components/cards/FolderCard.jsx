@@ -1,5 +1,4 @@
 const FolderCard = ({
-  folders,
   index,
   songsPerFolder,
   setIndividualFolder,
@@ -7,6 +6,7 @@ const FolderCard = ({
   playing,
   setPlaying,
   handlePlayerInfo,
+  name,
 }) => {
   return (
     <div className="flex flex-col gap-4">
@@ -27,7 +27,7 @@ const FolderCard = ({
             stroke-linejoin="round"
           />
         </svg>
-        <p className="text-2xl/none font-bold pt-2">{folders[index]?.name}</p>
+        <p className="text-2xl/none font-bold pt-2">{name}</p>
       </div>
       <div className="w-full">
         {songsPerFolder.map((val, i) => (
@@ -54,6 +54,11 @@ const FolderCard = ({
                   onClick={() => {
                     handlePlayerInfo("musicId", val.id);
                     handlePlayerInfo("currentDuration", 0);
+                    handlePlayerInfo("mode", "folder");
+                    handlePlayerInfo("id", index);
+                    const songIds = songsPerFolder.map((song) => song.id);
+                    handlePlayerInfo("queue", songIds);
+                    handlePlayerInfo("current", songIds.indexOf(val.id));
                     setPlaying(true);
                   }}
                 >

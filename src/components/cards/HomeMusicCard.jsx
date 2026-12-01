@@ -4,6 +4,7 @@ const HomeMusicCard = ({
   handlePlayerInfo,
   playing,
   setPlaying,
+  index,
 }) => {
   return (
     <div
@@ -28,6 +29,10 @@ const HomeMusicCard = ({
               onClick={() => {
                 handlePlayerInfo("musicId", data.id);
                 handlePlayerInfo("currentDuration", 0);
+                handlePlayerInfo("mode", "home");
+                handlePlayerInfo("id", null);
+                handlePlayerInfo("queue", null);
+                handlePlayerInfo("current", index);
                 setPlaying(true);
               }}
             >

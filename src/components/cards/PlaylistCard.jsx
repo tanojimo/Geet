@@ -39,6 +39,18 @@ const PlaylistCard = ({
       window.removeEventListener("click", closeMenu);
     };
   }, []);
+
+  useEffect(() => {
+    if (playerInfo.mode == "playlist") {
+      handlePlayerInfo(
+        "queue",
+        songs.map((song) => song.id),
+      );
+    }
+
+    return () => {};
+  }, [songs]);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex w-full justify-between">
@@ -157,6 +169,11 @@ const PlaylistCard = ({
                   onClick={() => {
                     handlePlayerInfo("musicId", val.id);
                     handlePlayerInfo("currentDuration", 0);
+                    handlePlayerInfo("mode", "playlist");
+                    handlePlayerInfo("id", playlistId);
+                    const songIds = songs.map((song) => song.id);
+                    handlePlayerInfo("queue", songIds);
+                    handlePlayerInfo("current", songIds.indexOf(val.id));
                     setPlaying(true);
                   }}
                 >
@@ -302,8 +319,8 @@ const PlaylistCard = ({
             <button
               onClick={async () => {
                 await window.musicAPI.addSongToPlaylist(tempSongs, playlistId);
-                const songs = await window.musicAPI.getAllSongsFromPlaylists();
-                setSongsPerPlaylists(songs);
+                const song = await window.musicAPI.getAllSongsFromPlaylists();
+                setSongsPerPlaylists(song);
                 setTempSongs([]);
                 setAddSongContext(false);
               }}
