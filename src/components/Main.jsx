@@ -14,12 +14,13 @@ const Main = ({
   setSongData,
   playing,
   setPlaying,
+  setCurrentQueue,
+  currentQueue,
 }) => {
   // const tabs = [Home, Search, Playlists, Folders, Albums, Artists];
   const tabs = [Home, Playlists, Folders];
   const [playlists, setPlaylists] = useState([]);
   const [songsPerPlaylists, setSongsPerPlaylists] = useState([]);
-  const [currentQueue, setCurrentQueue] = useState([]);
 
   useEffect(() => {
     const ref = async () => {
@@ -31,21 +32,28 @@ const Main = ({
 
   useEffect(() => {
     const ref = () => {
+      let songs;
       if (playerInfo.mode == "home") {
-        setCurrentQueue(songData);
-      } else if (playerInfo.mode == "playlist") {
-        setCurrentQueue(
-          songData.filter((song) => playerInfo.queue.includes(song.id)),
-        );
-      } else if (playerInfo.mode == "folder") {
-        setCurrentQueue(
-          songData.filter((song) => playerInfo.queue.includes(song.id)),
-        );
+        songs = [...songData];
+      } else {
+        songs = songData.filter((song) => playerInfo.queue.includes(song.id));
       }
+      if (playerInfo.shuffle) {
+        [songs[0], songs[playerInfo.current]] = [
+          songs[playerInfo.current],
+          songs[0],
+        ];
+
+        for (let i = songs.length - 1; i > 1; i--) {
+          const j = Math.floor(Math.random() * (i - 1)) + 1;
+          [songs[i], songs[j]] = [songs[j], songs[i]];
+        }
+      }
+      setCurrentQueue(songs);
     };
 
     ref();
-  }, [playerInfo.mode]);
+  }, [playerInfo.mode, songData, playerInfo.shuffle]);
 
   return (
     <div className="flex-1 min-h-0 grid grid-cols-8">

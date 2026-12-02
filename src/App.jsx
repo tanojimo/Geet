@@ -7,6 +7,7 @@ const App = () => {
   const audioRef = useRef(new Audio());
 
   const [current, setCurrent] = useState(0);
+  const [currentQueue, setCurrentQueue] = useState([]);
   const [songData, setSongData] = useState([]);
 
   const [playing, setPlaying] = useState(false);
@@ -36,6 +37,30 @@ const App = () => {
     });
   };
 
+  const handleBackward = () => {
+    const index = playerInfo.current;
+    let musicId;
+    if (index - 1 >= 0) {
+      musicId = currentQueue[index - 1].id;
+      handlePlayerInfo("musicId", musicId);
+      handlePlayerInfo("current", index - 1);
+      handlePlayerInfo("currentDuration", 0);
+      setPlaying(true);
+    }
+  };
+
+  const handleForward = () => {
+    const index = playerInfo.current;
+    let musicId;
+    if (index + 1 < currentQueue.length) {
+      musicId = currentQueue[index + 1].id;
+      handlePlayerInfo("musicId", musicId);
+      handlePlayerInfo("current", index + 1);
+      handlePlayerInfo("currentDuration", 0);
+      setPlaying(true);
+    }
+  };
+
   useEffect(() => {
     const ref = async () => {
       const info = await window.musicAPI.getPlayerInfo();
@@ -57,6 +82,8 @@ const App = () => {
         setSongData={setSongData}
         playing={playing}
         setPlaying={setPlaying}
+        currentQueue={currentQueue}
+        setCurrentQueue={setCurrentQueue}
       />
       <Controls
         playerInfo={playerInfo}
@@ -66,6 +93,8 @@ const App = () => {
         playing={playing}
         setPlaying={setPlaying}
         audioRef={audioRef}
+        handleBackward={handleBackward}
+        handleForward={handleForward}
       />
     </div>
   );

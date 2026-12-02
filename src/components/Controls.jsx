@@ -8,6 +8,8 @@ const Controls = ({
   playing,
   setPlaying,
   audioRef,
+  handleBackward,
+  handleForward,
 }) => {
   const [index, setIndex] = useState(null);
   const [playback, setPlayback] = useState(0);
@@ -55,8 +57,10 @@ const Controls = ({
       }
     };
     audio.addEventListener("timeupdate", changeProgress);
+    audio.addEventListener("ended", handleForward);
     return () => {
       audio.removeEventListener("timeupdate", changeProgress);
+      audio.removeEventListener("ended", handleForward);
     };
   }, [isDragging, audioRef, handlePlayerInfo]);
 
@@ -160,7 +164,12 @@ const Controls = ({
               ></div>
             </div>
             {/* Backward */}
-            <div className="group">
+            <div
+              className="group"
+              onClick={() => {
+                handleBackward();
+              }}
+            >
               <svg
                 width="14"
                 viewBox="0 0 33 38"
@@ -223,7 +232,12 @@ const Controls = ({
           </div>
           <div className="col-span-3 flex items-center gap-6 justify-baseline">
             {/* Forward */}
-            <div className="group -scale-x-100">
+            <div
+              className="group -scale-x-100"
+              onClick={() => {
+                handleForward();
+              }}
+            >
               <svg
                 width="14"
                 viewBox="0 0 33 38"
