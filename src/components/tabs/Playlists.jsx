@@ -87,6 +87,7 @@ const Playlists = ({
               <div
                 className="w-32 h-48 hover:bg-hover duration-150 rounded-sm flex flex-col gap-2.5 items-center"
                 onClick={() => setIndividualPlaylist(i)}
+                key={i}
               >
                 <div className="w-25.5 h-25.5 bg-accent rounded-2xl mt-3 flex justify-center items-center"></div>
                 <div className="w-23">

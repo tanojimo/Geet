@@ -27,7 +27,9 @@ const Controls = ({
     };
 
     ref();
-    audioRef.current.src = `app://music/${playerInfo.musicId}`;
+    if (playerInfo.musicId) {
+      audioRef.current.src = `app://music/${playerInfo.musicId}`;
+    }
   }, [playerInfo.musicId, audioRef]);
 
   useEffect(() => {

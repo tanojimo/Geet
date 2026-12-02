@@ -66,9 +66,9 @@ const PlaylistCard = ({
             <path
               d="M6 12H18M6 12L11 7M6 12L11 17"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
           <p className="text-2xl/none font-bold pt-2">{name}</p>

@@ -15,7 +15,7 @@ const Home = ({
       <h1 className="text-2xl font-bold">Saved Playlists</h1>
       <div className="mb-8 flex gap-3 overflow-x-auto pb-3">
         {playlists.map((val, i) => (
-          <HomePlaylistCard name={playlists[i].name} />
+          <HomePlaylistCard name={val.name} key={i} />
         ))}
       </div>
       <div className="flex justify-between">
