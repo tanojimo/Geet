@@ -39,18 +39,6 @@ const PlaylistCard = ({
       window.removeEventListener("click", closeMenu);
     };
   }, []);
-
-  useEffect(() => {
-    if (playerInfo.mode == "playlist") {
-      handlePlayerInfo(
-        "queue",
-        songs.map((song) => song.id),
-      );
-    }
-
-    return () => {};
-  }, [songs]);
-
   return (
     <div className="flex flex-col gap-4">
       <div className="flex w-full justify-between">
