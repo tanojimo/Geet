@@ -10,6 +10,9 @@ const Controls = ({
   audioRef,
   handleBackward,
   handleForward,
+  repeatOne,
+  repeatFull,
+  currentQueue,
 }) => {
   const [index, setIndex] = useState(null);
   const [playback, setPlayback] = useState(0);
@@ -56,13 +59,34 @@ const Controls = ({
         setPlayback((currentTime / Math.floor(audio.duration)) * 100);
       }
     };
+    const handleEnded = () => {
+      const i = playerInfo.current;
+      if (playerInfo.repeat == 2) {
+        repeatOne();
+      } else if (playerInfo.repeat == 1) {
+        if (i + 1 < currentQueue.length) {
+          handleForward(i);
+        } else {
+          repeatFull();
+        }
+      } else {
+        handleForward(i);
+      }
+    };
     audio.addEventListener("timeupdate", changeProgress);
-    audio.addEventListener("ended", handleForward);
+    audio.addEventListener("ended", handleEnded);
     return () => {
       audio.removeEventListener("timeupdate", changeProgress);
-      audio.removeEventListener("ended", handleForward);
+      audio.removeEventListener("ended", handleEnded);
     };
-  }, [isDragging, audioRef, handlePlayerInfo]);
+  }, [
+    isDragging,
+    audioRef,
+    handlePlayerInfo,
+    playerInfo.repeat,
+    playerInfo.current,
+    currentQueue,
+  ]);
 
   return (
     <div className="h-23 shrink-0 bg-bg100 grid grid-cols-7 px-2">
@@ -235,7 +259,8 @@ const Controls = ({
             <div
               className="group -scale-x-100"
               onClick={() => {
-                handleForward();
+                const i = playerInfo.current;
+                handleForward(i);
               }}
             >
               <svg
@@ -259,30 +284,57 @@ const Controls = ({
             </div>
             {/* Repeat */}
             <div className="group relative">
-              <svg
-                width="18"
-                viewBox="0 0 54 54"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className={`${playerInfo.repeat ? "text-text" : "text-textgrey"} group-hover:text-text duration-75`}
-                onClick={() => {
-                  if (!playerInfo.repeat) {
-                    handlePlayerInfo("repeat", true);
-                  } else {
-                    handlePlayerInfo("repeat", false);
-                  }
-                }}
-              >
-                <path
-                  d="M24.5001 17.15L31.8501 9.80001L24.5001 2.45001M31.8501 9.80001H14.2101C10.0937 9.80001 8.03549 9.80001 6.46325 10.6011C5.08025 11.3058 3.95584 12.4302 3.25117 13.8132C2.45007 15.3854 2.45007 17.4436 2.45007 21.56V35.525C2.45007 36.6628 2.45007 37.2317 2.51296 37.7094C2.94718 41.0076 5.54251 43.6029 8.8407 44.037C9.31833 44.1 9.88724 44.1 11.0251 44.1M22.0501 44.1H39.6901C43.8066 44.1 45.8646 44.1 47.437 43.2989C48.82 42.5942 49.9443 41.4699 50.6489 40.0869C51.4501 38.5145 51.4501 36.4565 51.4501 32.34V18.375C51.4501 17.2372 51.4501 16.6683 51.3871 16.1906C50.953 12.8925 48.3577 10.2971 45.0595 9.8629C44.5817 9.80001 44.0129 9.80001 42.8751 9.80001M29.4001 36.75L22.0501 44.1L29.4001 51.45"
-                  stroke="currentColor"
-                  strokeWidth="4.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              {playerInfo.repeat == 2 ? (
+                <svg
+                  width="18"
+                  viewBox="0 0 54 54"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={`${playerInfo.repeat ? "text-text" : "text-textgrey"} group-hover:text-text duration-75`}
+                  onClick={() => {
+                    handlePlayerInfo("repeat", 0);
+                  }}
+                >
+                  <path
+                    d="M24.5001 17.15L31.8501 9.79995L24.5001 2.44995M31.8501 9.79995H14.2101H14.2101C10.0937 9.79995 8.03548 9.79995 6.46325 10.6011C5.08025 11.3057 3.95584 12.4301 3.25117 13.8131C2.45007 15.3854 2.45007 17.4436 2.45007 21.56V35.5249C2.45007 36.6627 2.45007 37.2316 2.51296 37.7094C2.94718 41.0076 5.54251 43.6028 8.8407 44.037C9.3183 44.0999 9.88718 44.0999 11.0249 44.0999H11.0251M22.0501 44.0999H39.6901H39.6901C43.8066 44.0999 45.8646 44.0999 47.437 43.2988C48.82 42.5942 49.9443 41.4699 50.6489 40.0868C51.4501 38.5144 51.4501 36.4565 51.4501 32.34V32.34M29.4001 36.75L22.0501 44.0999L29.4001 51.45"
+                    strokeWidth="4.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M45.4501 26.45V9.92117C45.4501 9.81317 45.3115 9.78564 45.2734 9.88668C44.7147 11.3645 44.1663 13.4104 39.4501 15.95"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    stroke="currentColor"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  width="18"
+                  viewBox="0 0 54 54"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={`${playerInfo.repeat ? "text-text" : "text-textgrey"} group-hover:text-text duration-75`}
+                  onClick={() => {
+                    if (playerInfo.repeat == 0) {
+                      handlePlayerInfo("repeat", 1);
+                    } else {
+                      handlePlayerInfo("repeat", 2);
+                    }
+                  }}
+                >
+                  <path
+                    d="M24.5001 17.15L31.8501 9.80001L24.5001 2.45001M31.8501 9.80001H14.2101C10.0937 9.80001 8.03549 9.80001 6.46325 10.6011C5.08025 11.3058 3.95584 12.4302 3.25117 13.8132C2.45007 15.3854 2.45007 17.4436 2.45007 21.56V35.525C2.45007 36.6628 2.45007 37.2317 2.51296 37.7094C2.94718 41.0076 5.54251 43.6029 8.8407 44.037C9.31833 44.1 9.88724 44.1 11.0251 44.1M22.0501 44.1H39.6901C43.8066 44.1 45.8646 44.1 47.437 43.2989C48.82 42.5942 49.9443 41.4699 50.6489 40.0869C51.4501 38.5145 51.4501 36.4565 51.4501 32.34V18.375C51.4501 17.2372 51.4501 16.6683 51.3871 16.1906C50.953 12.8925 48.3577 10.2971 45.0595 9.8629C44.5817 9.80001 44.0129 9.80001 42.8751 9.80001M29.4001 36.75L22.0501 44.1L29.4001 51.45"
+                    stroke="currentColor"
+                    strokeWidth="4.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
               <div
-                className={`absolute ${!playerInfo.repeat && "hidden"} bg-text w-1 h-1 rounded-full top-[120%] left-1/2 transform-[translate(-50%,0%)] duration-75`}
+                className={`absolute ${playerInfo.repeat == 0 && "hidden"} bg-text w-1 h-1 rounded-full top-[120%] left-1/2 transform-[translate(-50%,0%)] duration-75`}
               ></div>
             </div>
             {/* Lyrics */}

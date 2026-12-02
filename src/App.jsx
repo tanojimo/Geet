@@ -49,16 +49,35 @@ const App = () => {
     }
   };
 
-  const handleForward = () => {
-    const index = playerInfo.current;
-    let musicId;
-    if (index + 1 < currentQueue.length) {
-      musicId = currentQueue[index + 1].id;
-      handlePlayerInfo("musicId", musicId);
-      handlePlayerInfo("current", index + 1);
-      handlePlayerInfo("currentDuration", 0);
+  const handleForward = (index) => {
+    console.log("Handled Forward");
+    const musicId = currentQueue[index + 1].id;
+    handlePlayerInfo("musicId", musicId);
+    handlePlayerInfo("current", index + 1);
+    handlePlayerInfo("currentDuration", 0);
+    setPlaying(true);
+  };
+
+  const repeatFull = () => {
+    console.log("Repeat Full");
+    const musicId = currentQueue[0].id;
+    handlePlayerInfo("musicId", musicId);
+    handlePlayerInfo("current", 0);
+    handlePlayerInfo("currentDuration", 0);
+    setPlaying(true);
+  };
+
+  const repeatOne = async () => {
+    console.log("Repeat One Called");
+    audioRef.current.currentTime = 0;
+    handlePlayerInfo("currentDuration", 0);
+    try {
+      await audioRef.current.play();
       setPlaying(true);
+    } catch (error) {
+      console.error("PlayBack Error: ", error);
     }
+    return;
   };
 
   useEffect(() => {
@@ -95,6 +114,9 @@ const App = () => {
         audioRef={audioRef}
         handleBackward={handleBackward}
         handleForward={handleForward}
+        repeatOne={repeatOne}
+        currentQueue={currentQueue}
+        repeatFull={repeatFull}
       />
     </div>
   );

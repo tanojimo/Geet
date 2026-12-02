@@ -73,9 +73,9 @@ const Main = ({
               }}
             >
               <div
-                className={`${playerInfo.musicId == val.id ? "opacity-0" : "opacity-100"} absolute top-0 left-0 w-full h-full inset-0 bg-linear-to-l from-bg300 to-transparent group-hover:opacity-0 transition-opacity group duration-200 pointer-events-none`}
+                className={`${playerInfo.musicId == val?.id ? "opacity-0" : "opacity-100"} absolute top-0 left-0 w-full h-full inset-0 bg-linear-to-l from-bg300 to-transparent group-hover:opacity-0 transition-opacity group duration-200 pointer-events-none`}
               ></div>
-              {playerInfo.musicId == val.id && playing ? (
+              {playerInfo.musicId == val?.id && playing ? (
                 <svg
                   width="25"
                   viewBox="0 0 28 43"
