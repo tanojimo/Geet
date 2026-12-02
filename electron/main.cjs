@@ -369,11 +369,8 @@ ipcMain.handle("get:songsFromFolder", (event, id) => {
 });
 
 ipcMain.handle("get:allSongsFromPlaylists", () => {
-  console.log("get:allSongsFromPlaylists ran");
   const playlists = getAllPlaylistId.all();
   const songs = getAllSongsFromPlaylist.all();
-  console.log(playlists);
-  console.log(songs);
   return playlists.map((playlist) =>
     songs
       .filter((song) => song.playlistId == playlist.id)
@@ -382,35 +379,26 @@ ipcMain.handle("get:allSongsFromPlaylists", () => {
 });
 
 ipcMain.handle("get:allPlaylists", () => {
-  console.log("get:allPlaylists ran");
   const playlist = getAll("playlist");
   return playlist;
 });
 
 ipcMain.handle("add:playlist", (event, name) => {
-  console.log("add:playlist ran");
   insert("playlist", name);
   return name;
 });
 
 ipcMain.handle("add:songToPlaylist", (event, songIdArray, playlistId) => {
-  console.log("add:songToPlaylist ran");
-  console.log(songIdArray);
-  console.log(playlistId);
   songIdArray.forEach((val) => {
     addSongToPlaylist.run(playlistId, val);
   });
 });
 
 ipcMain.handle("delete:songInPlaylist", (event, playlistId, songId) => {
-  console.log("delete:songInPlaylist ran");
-  console.log("SOng ID: ", songId);
-  console.log("playlistId: ", playlistId);
   delteSongFromPlaylist.run(playlistId, songId);
 });
 
 ipcMain.handle("delete:playlist", (event, id) => {
-  console.log("delete:playlist ran");
   deletePlaylist.run(id);
 });
 
@@ -418,10 +406,11 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
+    minWidth: 1150,
+    minHeight: 500,
     title: "Geet",
-    titleBarStyle: "hidden",
+    frame: false,
     resizable: true,
-    ...(process.platform !== "darwin" ? { titleBarOverlay: true } : {}),
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
       enableRemoteModule: true,
@@ -572,7 +561,7 @@ app.whenReady().then(async () => {
       } = require("electron-devtools-installer");
       const name = await installExtension(REACT_DEVELOPER_TOOLS);
     } catch (e) {
-      console.log("ERROR: ", e);
+      console.error("ERROR: ", e);
     }
   }
   createWindow();

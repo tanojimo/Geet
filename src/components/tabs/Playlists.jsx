@@ -76,7 +76,7 @@ const Playlists = ({
                 </svg>
               </div>
               <div className="w-23">
-                <p className="text-[22px]">Liked</p>
+                <p className="text-[19px]">Liked</p>
                 <p className="text-[14px] font-light">
                   {songData.filter((song) => song.isFav == 1).length} songs
                 </p>
@@ -91,7 +91,9 @@ const Playlists = ({
               >
                 <div className="w-25.5 h-25.5 bg-accent rounded-2xl mt-3 flex justify-center items-center"></div>
                 <div className="w-23">
-                  <p className="text-[22px]">{val.name}</p>
+                  <p className="text-[19px] w-full min-w-0 truncate">
+                    {val.name}
+                  </p>
                   <p className="text-[14px] font-light">
                     {songsPerPlaylists[i].length} songs
                   </p>
