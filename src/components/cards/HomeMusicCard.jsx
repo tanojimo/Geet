@@ -41,8 +41,8 @@ const HomeMusicCard = ({
               <img
                 src={
                   playerInfo.musicId == data.id && playing
-                    ? "/pause.svg"
-                    : "play.svg"
+                    ? `${import.meta.env.BASE_URL}/pause.svg`
+                    : `${import.meta.env.BASE_URL}/play.svg`
                 }
                 alt="play"
                 className={`${playerInfo.musicId == data.id && playing ? "w-2" : "w-2.5 ml-0.5"} bg-transparent select-none`}

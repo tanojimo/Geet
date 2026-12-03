@@ -81,7 +81,11 @@ const Folders = ({
                 }}
               >
                 <div className="aspect-square h-full flex items-center justify-center">
-                  <img src="/folder.svg" alt="" className="w-9 select-none" />
+                  <img
+                    src={`${import.meta.env.BASE_URL}/folder.svg`}
+                    alt=""
+                    className="w-9 select-none"
+                  />
                 </div>
                 <p className="mt-1 select-none">{val.name}</p>
               </div>

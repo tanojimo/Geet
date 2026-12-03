@@ -92,7 +92,9 @@ const Controls = ({
     <div className="h-23 shrink-0 bg-bg100 grid grid-cols-7 px-2">
       <div className="col-span-2 flex items-center gap-3">
         <img
-          src={songData[index]?.cover || "/cover.jpg"}
+          src={
+            songData[index]?.cover || `${import.meta.env.BASE_URL}/cover.jpg`
+          }
           alt="cover"
           className="w-18 h-18 rounded-xl select-none"
         />
@@ -402,7 +404,11 @@ const Controls = ({
         </div>
       </div>
       <div className="col-span-2 flex justify-end items-center">
-        <img src="/volume.svg" alt="volume slider" className="w-5 mr-3" />
+        <img
+          src={`${import.meta.env.BASE_URL}/volume.svg`}
+          alt="volume slider"
+          className="w-5 mr-3"
+        />
         <input
           type="range"
           min={0}

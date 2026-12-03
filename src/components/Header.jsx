@@ -54,7 +54,7 @@ const Header = ({ current, setCurrent }) => {
         >
           <img
             className="w-4 mb-0.5 select-none"
-            src="/resize.svg"
+            src={`${import.meta.env.BASE_URL}/resize.svg`}
             alt="None"
           />
         </div>
@@ -62,7 +62,11 @@ const Header = ({ current, setCurrent }) => {
           className="hover:bg-hover h-full w-15 flex justify-center items-center duration-75"
           onClick={window.windowControls?.close}
         >
-          <img className="w-6 mb-0.5 select-none" src="/cross.svg" alt="None" />
+          <img
+            className="w-6 mb-0.5 select-none"
+            src={`${import.meta.env.BASE_URL}/cross.svg`}
+            alt="None"
+          />
         </div>
       </div>
     </div>
