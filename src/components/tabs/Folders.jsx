@@ -31,7 +31,7 @@ const Folders = ({
     }
   };
   return (
-    <div className="p-7 flex flex-col gap-4">
+    <div className="p-7 flex flex-col gap-4 w-full h-full">
       {individualFolder == -1 ? (
         <div className="w-full h-full flex flex-col gap-4">
           <div className="flex items-center justify-between">
@@ -64,23 +64,29 @@ const Folders = ({
               </div>
             </div>
           </div>
-          {folders.map((val) => (
-            <div
-              className="bg-bg100 h-12 rounded-lg flex items-center gap-2 pl-2 hover:bg-bg200 duration-75 cursor-pointer"
-              key={val.id}
-              onClick={async () => {
-                setIndividualFolder(val.id);
-                setSongsPerFolder([]);
-                const song = await window.musicAPI.getSongFromFolder(val.id);
-                setSongsPerFolder(song);
-              }}
-            >
-              <div className="aspect-square h-full flex items-center justify-center">
-                <img src="/folder.svg" alt="" className="w-9 select-none" />
-              </div>
-              <p className="mt-1 select-none">{val.name}</p>
+          {folders.length <= 0 ? (
+            <div className="w-full h-full flex flexc-col justify-center items-center text-gray-600 text-xl">
+              No folders found
             </div>
-          ))}
+          ) : (
+            folders.map((val) => (
+              <div
+                className="bg-bg100 h-12 rounded-lg flex items-center gap-2 pl-2 hover:bg-bg200 duration-75 cursor-pointer"
+                key={val.id}
+                onClick={async () => {
+                  setIndividualFolder(val.id);
+                  setSongsPerFolder([]);
+                  const song = await window.musicAPI.getSongFromFolder(val.id);
+                  setSongsPerFolder(song);
+                }}
+              >
+                <div className="aspect-square h-full flex items-center justify-center">
+                  <img src="/folder.svg" alt="" className="w-9 select-none" />
+                </div>
+                <p className="mt-1 select-none">{val.name}</p>
+              </div>
+            ))
+          )}
         </div>
       ) : (
         <FolderCard

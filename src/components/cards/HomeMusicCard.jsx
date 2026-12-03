@@ -21,7 +21,9 @@ const HomeMusicCard = ({
             <p className="text-xl font-bold truncate select-none">
               {data.title}
             </p>
-            <p className="text-sm select-none">{data.artists.join(", ")}</p>
+            <p className="text-sm select-none truncate">
+              {data.artists.join(", ")}
+            </p>
           </div>
           <div className="flex justify-center w-full">
             <div
