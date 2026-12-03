@@ -106,6 +106,23 @@ const App = () => {
     };
   }, [playing]);
 
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    const session = navigator.mediaSession;
+
+    session.setActionHandler("play", () => {
+      setPlaying(true);
+    });
+    session.setActionHandler("pause", () => {
+      setPlaying(false);
+    });
+
+    return () => {
+      session.setActionHandler("play", null);
+      session.setActionHandler("pause", null);
+    };
+  }, []);
+
   return (
     <div className="h-screen flex flex-col overflow-hidden">
       <Header current={current} setCurrent={setCurrent} />
