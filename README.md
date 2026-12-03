@@ -14,6 +14,8 @@ The UI of the app is divided into 4 parts, header, queue, main window, controls.
 - Main Window = This is where everything is shown, the playlists, the folders and the home page
 - Controls - this is the default control bar we see of every music player. I has all the necessary controls for music control along with the current playing music data
 
+<img width="959" height="509" alt="Geet" src="https://github.com/user-attachments/assets/abb15875-c7e2-4acd-8107-644e4cf3cabe" />
+
 ## Features
 
 - SQLite database for music data storage
