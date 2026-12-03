@@ -1,16 +1,89 @@
-# React + Vite
+# Geet
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Geet is a simple music player for desktop
 
-Currently, two official plugins are available:
+## Description
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Geet is an electron based music player. It runs react js as the frontend and electron js as the back end.
 
-## React Compiler
+Geet has almost all basic functions for a music player software. I can play .mp4, .flac, .ogg and more.
+The UI of the app is divided into 4 parts, header, queue, main window, controls.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Header - Header has the geet logo with the name. Three seperate tabs for easier access and window menu control buttons
+- Queue - Queue shows the current queue of songs to play. The user can control thei music from this section
+- Main Window = This is where everything is shown, the playlists, the folders and the home page
+- Controls - this is the default control bar we see of every music player. I has all the necessary controls for music control along with the current playing music data
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- SQLite database for music data storage
+- Shuffle, Repeat Buttons
+- Modern UI
+- Option to create custom playlists and add any song
+- Unique queue system to show what's coming next
+
+## Built With
+
+- HTML
+- CSS
+- Javascript
+- ReactJS
+- Electron JS
+- Tailwind CSS
+
+## How to Install
+
+Download the latest Windows Release from the [Releases](https://github.com/tanojimo/Geet/releases/tag/Music-Player)
+
+After Downloading:
+
+1. Double Click the .exe file.
+2. Allow Windows security warning (This app has to virus, trust)
+
+## Running From Source
+
+If you want to run the application from source, install the required Python packages:
+
+```Bash
+pip install opencv-python mediapipe numpy sounddevice PySide6
+```
+
+Then make sure `hand_landmark.task` is located in the same directory as `main.py`.
+
+Run:
+
+```bash
+python main.py
+```
+
+## Building From Source
+
+Download [Node.js 22 LTS](https://nodejs.org/en/download) and [git](https://git-scm.com/install/windows)
+
+Run
+
+```
+git clone https://github.com/tanojimo/Geet.git
+```
+
+Run
+
+```
+cd Geet
+```
+
+Run this to install dependencies
+
+```
+npm ci
+```
+
+Run the App
+
+```
+npm run dev
+```
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
