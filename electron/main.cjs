@@ -26,9 +26,13 @@ protocol.registerSchemesAsPrivileged([
   },
 ]);
 
-const configPath = path.join(app.getPath("userData"), "playerInfo.json");
 const isDev = !app.isPackaged;
-const db = new dataBase(path.join(app.getPath("userData"), "songs.db"));
+const dataPath = isDev
+  ? path.join(app.getPath("userData"), "Geet-Dev")
+  : path.join(app.getPath("userData"), "Geet");
+fs.mkdirSync(dataPath, { recursive: true });
+const configPath = path.join(dataPath, "playerInfo.json");
+const db = new dataBase(path.join(dataPath, "songs.db"));
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 
