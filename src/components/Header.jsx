@@ -4,7 +4,22 @@ const Header = ({ current, setCurrent }) => {
   return (
     <div className="[app-region:drag] flex items-center justify-between pl-3 w-full h-12">
       <div className="flex items-center gap-3">
-        <div className=" bg-accent rounded-lg w-10 h-10"></div>
+        <div className=" bg-accent rounded-lg w-10 h-10 flex justify-center items-center">
+          <svg
+            width="182"
+            viewBox="0 0 182 164"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-6"
+          >
+            <path
+              d="M126.002 27.5023L173.502 8.50232M126.002 27.5023V141.502M126.002 27.5023L67.2523 51.0023M8.50226 74.5023L67.2523 51.0023M67.2523 51.0023V155.002"
+              stroke-width="23"
+              stroke-linecap="round"
+              stroke="#281100"
+            />
+          </svg>
+        </div>
         <h1 className="text-2xl mt-1.5 select-none">Geet</h1>
       </div>
       <div className="flex justify-center items-center text-[22px] [app-region:no-drag]">
