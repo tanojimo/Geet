@@ -11,17 +11,17 @@ const HomeMusicCard = ({
       style={
         data.cover ? { backgroundImage: `url("${data.cover}")` } : undefined
       }
-      className="relative w-full h-38 rounded-2xl bg-cover bg-center"
+      className="relative w-full h-38 rounded-2xl bg-cover bg-center select-none"
     >
       <div className="absolute inset-0 bg-black/30 rounded-2xl"></div>
       <div className="relative z-10 h-full grid grid-rows-2">
         <div className="row-span-1"></div>
         <div className="row-span-1 grid grid-cols-6 items-end px-3 pb-3">
           <div className="flex flex-col col-span-5">
-            <p className="text-xl font-bold whitespace-nowrap overflow-hidden text-ellipsis">
+            <p className="text-xl font-bold truncate select-none">
               {data.title}
             </p>
-            <p className="text-sm">{data.artists.join(", ")}</p>
+            <p className="text-sm select-none">{data.artists.join(", ")}</p>
           </div>
           <div className="flex justify-center w-full">
             <div
@@ -43,7 +43,7 @@ const HomeMusicCard = ({
                     : "play.svg"
                 }
                 alt="play"
-                className={`${playerInfo.musicId == data.id && playing ? "w-2" : "w-2.5 ml-0.5"} bg-transparent`}
+                className={`${playerInfo.musicId == data.id && playing ? "w-2" : "w-2.5 ml-0.5"} bg-transparent select-none`}
               />
             </div>
           </div>

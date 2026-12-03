@@ -64,7 +64,7 @@ const Main = ({
             key={i}
           >
             <div
-              className="h-full aspect-square relative flex justify-center items-center"
+              className="h-full aspect-square relative flex justify-center items-center select-none"
               style={{
                 backgroundImage: `url("${val?.cover}")`,
                 backgroundSize: "cover",

@@ -5,7 +5,7 @@ const Header = ({ current, setCurrent }) => {
     <div className="[app-region:drag] flex items-center justify-between pl-3 w-full h-12">
       <div className="flex items-center gap-3">
         <div className=" bg-accent rounded-lg w-10 h-10"></div>
-        <h1 className="text-2xl mt-1.5">Geet</h1>
+        <h1 className="text-2xl mt-1.5 select-none">Geet</h1>
       </div>
       <div className="flex justify-center items-center text-[22px] [app-region:no-drag]">
         {buttons.map((val, i) => (
@@ -16,7 +16,7 @@ const Header = ({ current, setCurrent }) => {
             onClick={() => setCurrent(i)}
             key={val}
           >
-            <p className="mt-4 px-5 text-xl/tight">{val}</p>
+            <p className="mt-4 px-5 text-xl/tight select-none">{val}</p>
             <div
               className={`w-full h-1 mt-1.5 rounded-3xl ${
                 i == current ? "bg-accent" : "bg-transparent"
@@ -37,13 +37,17 @@ const Header = ({ current, setCurrent }) => {
           className="hover:bg-hover h-full w-15 flex justify-center items-center duration-75"
           onClick={window.windowControls?.toggleMaximize}
         >
-          <img className="w-4 mb-0.5" src="/resize.svg" alt="None" />
+          <img
+            className="w-4 mb-0.5 select-none"
+            src="/resize.svg"
+            alt="None"
+          />
         </div>
         <div
           className="hover:bg-hover h-full w-15 flex justify-center items-center duration-75"
           onClick={window.windowControls?.close}
         >
-          <img className="w-6 mb-0.5" src="/cross.svg" alt="None" />
+          <img className="w-6 mb-0.5 select-none" src="/cross.svg" alt="None" />
         </div>
       </div>
     </div>

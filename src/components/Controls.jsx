@@ -94,13 +94,13 @@ const Controls = ({
         <img
           src={songData[index]?.cover || "/cover.jpg"}
           alt="cover"
-          className="w-18 h-18 rounded-xl"
+          className="w-18 h-18 rounded-xl select-none"
         />
         <div>
-          <p className="text-xl/6 font-bold mt-1.5">
+          <p className="text-xl/6 font-bold mt-1.5 select-none">
             {songData[index]?.title || "Unknown Song"}
           </p>
-          <p className="text-sm text-gray-300">
+          <p className="text-sm text-gray-300 select-none">
             {songData[index]?.artists.join(", ") || "Unknown Artist"}
           </p>
         </div>
@@ -358,7 +358,7 @@ const Controls = ({
           </div>
         </div>
         <div className="flex justify-center items-center gap-3">
-          <p>{`${String(currentDuration[0]).padStart(2, "0")}:${String(currentDuration[1]).padStart(2, "0")}`}</p>
+          <p className="select-none">{`${String(currentDuration[0]).padStart(2, "0")}:${String(currentDuration[1]).padStart(2, "0")}`}</p>
           <input
             type="range"
             min={0}
@@ -398,7 +398,7 @@ const Controls = ({
               "--multiplier": playback,
             }}
           />
-          <p>{`${String(totalDuration[0]).padStart(2, "0")}:${String(totalDuration[1]).padStart(2, "0")}`}</p>
+          <p className="select-none">{`${String(totalDuration[0]).padStart(2, "0")}:${String(totalDuration[1]).padStart(2, "0")}`}</p>
         </div>
       </div>
       <div className="col-span-2 flex justify-end items-center">

@@ -31,7 +31,7 @@ const Playlists = ({
       {individualPlaylist == -1 ? (
         <div className="flex flex-col gap-4 w-full h-full">
           <div className="w-full h-12 flex flex-row items-center justify-between">
-            <h1 className="text-2xl font-bold">Playlists</h1>
+            <h1 className="text-2xl font-bold select-none">Playlists</h1>
             <div
               className="group px-2 py-1 flex gap-2 items-center border-textgrey hover:border-accent border-4 rounded-3xl duration-75 cursor-pointer"
               onClick={() => setAddPlaylistContext(true)}
@@ -51,7 +51,7 @@ const Playlists = ({
                   strokeLinejoin="round"
                 />
               </svg>
-              <p className="text-text text-sm mt-1 group-hover:text-text">
+              <p className="text-text text-sm mt-1 group-hover:text-text select-none">
                 Add Playlist
               </p>
             </div>
@@ -76,8 +76,8 @@ const Playlists = ({
                 </svg>
               </div>
               <div className="w-23">
-                <p className="text-[19px]">Liked</p>
-                <p className="text-[14px] font-light">
+                <p className="text-[19px] select-none">Liked</p>
+                <p className="text-[14px] font-light select-none">
                   {songData.filter((song) => song.isFav == 1).length} songs
                 </p>
               </div>
@@ -110,10 +110,10 @@ const Playlists = ({
                   </svg>
                 </div>
                 <div className="w-23">
-                  <p className="text-[19px] w-full min-w-0 truncate">
+                  <p className="text-[19px] w-full min-w-0 truncate select-none">
                     {val.name}
                   </p>
-                  <p className="text-[14px] font-light">
+                  <p className="text-[14px] font-light select-none">
                     {songsPerPlaylists[i].length} songs
                   </p>
                 </div>

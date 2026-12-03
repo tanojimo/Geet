@@ -35,7 +35,9 @@ const Folders = ({
       {individualFolder == -1 ? (
         <div className="w-full h-full flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <p className="text-2xl/none font-bold pt-2">Music Folders</p>
+            <p className="text-2xl/none font-bold pt-2 select-none">
+              Music Folders
+            </p>
             <div>
               <div
                 className="group px-2 py-1 flex gap-2 items-center border-textgrey hover:border-accent border-4 rounded-3xl duration-75 cursor-pointer"
@@ -56,7 +58,7 @@ const Folders = ({
                     strokeLinejoin="round"
                   />
                 </svg>
-                <p className="text-text text-sm pt-0.5 group-hover:text-text">
+                <p className="text-text text-sm pt-0.5 group-hover:text-text select-none">
                   Add Folder
                 </p>
               </div>
@@ -74,9 +76,9 @@ const Folders = ({
               }}
             >
               <div className="aspect-square h-full flex items-center justify-center">
-                <img src="/folder.svg" alt="" className="w-9" />
+                <img src="/folder.svg" alt="" className="w-9 select-none" />
               </div>
-              <p className="mt-1">{val.name}</p>
+              <p className="mt-1 select-none">{val.name}</p>
             </div>
           ))}
         </div>
