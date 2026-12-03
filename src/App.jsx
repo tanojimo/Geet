@@ -90,6 +90,22 @@ const App = () => {
     ref();
   }, []);
 
+  useEffect(() => {
+    const handleSpace = (e) => {
+      if (e.code == "Space") {
+        if (!playing) {
+          setPlaying(true);
+        } else {
+          setPlaying(false);
+        }
+      }
+    };
+    window.addEventListener("keyup", handleSpace);
+    return () => {
+      window.removeEventListener("keyup", handleSpace);
+    };
+  }, [playing]);
+
   return (
     <div className="h-screen flex flex-col overflow-hidden">
       <Header current={current} setCurrent={setCurrent} />
