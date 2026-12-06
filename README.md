@@ -14,6 +14,8 @@ The UI of the app is divided into 4 parts, header, queue, main window, controls.
 - Main Window = This is where everything is shown, the playlists, the folders and the home page
 - Controls - this is the default control bar we see of every music player. I has all the necessary controls for music control along with the current playing music data
 
+!! Albums, Artists and Genre Sections coming in the next major update :)
+
 <img width="959" height="509" alt="Geet" src="https://github.com/user-attachments/assets/abb15875-c7e2-4acd-8107-644e4cf3cabe" />
 
 ## Features
@@ -40,23 +42,7 @@ Download the latest Windows Release from the [Releases](https://github.com/tanoj
 After Downloading:
 
 1. Double Click the .exe file.
-2. Allow Windows security warning (This app has to virus, trust)
-
-## Running From Source
-
-If you want to run the application from source, install the required Python packages:
-
-```Bash
-pip install opencv-python mediapipe numpy sounddevice PySide6
-```
-
-Then make sure `hand_landmark.task` is located in the same directory as `main.py`.
-
-Run:
-
-```bash
-python main.py
-```
+2. Allow Windows security warning (This app has no virus, trust)
 
 ## Building From Source
 
